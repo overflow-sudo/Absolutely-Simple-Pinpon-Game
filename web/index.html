@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#24104a">
+  <meta name="description" content="Bilgisayara karşı ya da aynı ekranda iki kişilik retro masa tenisi.">
+  <title>Absolutely Simple Pinpon Game</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #1b1137; }
+    body {
+      background: #21154a url("rooftop.webp") center center / cover no-repeat;
+      touch-action: none; overscroll-behavior: none; user-select: none;
+      -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    @media (orientation: portrait) { body { background-position: 86% center; } }
+    body.dim { background-blend-mode: multiply; background-color: #afa2d8; }
+    main { position: absolute; inset: env(safe-area-inset-top) env(safe-area-inset-right)
+                                      env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+    #actions { position: absolute; inset: 0; pointer-events: none; }
+    button {
+      position: absolute; pointer-events: auto; background: transparent; border: 0;
+      padding: 0; cursor: pointer; color: transparent; outline: none; touch-action: manipulation;
+    }
+    button:focus-visible { outline: 2px solid #fff6dc; outline-offset: 3px; }
+    #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    noscript { color: white; background: #24104a; }
+  </style>
+</head>
+<body>
+  <main aria-label="Absolutely Simple Pinpon">
+    <canvas aria-label="Pinpon sahası. Alt raket A ve D, üst raket sol ve sağ yön tuşları."></canvas>
+    <div id="actions"></div>
+    <div role="status" id="status"></div>
+    <noscript>Oyun için JavaScript'i etkinleştirin.</noscript>
+  </main>
+  <script src="game.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
